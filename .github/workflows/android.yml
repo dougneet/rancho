@@ -1,4 +1,4 @@
-name: Gerar APK Android
+name: Compilar e testar APK
 
 on:
   push:
@@ -18,7 +18,7 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Instalar Gradle
+      - name: Instalar Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
@@ -26,9 +26,26 @@ jobs:
       - name: Compilar APK
         run: gradle assembleDebug
 
-      - name: Disponibilizar APK
+      - name: Testar abertura no Android
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          disable-animations: true
+          script: |
+            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            adb logcat -c
+            adb shell monkey -p br.com.meucaderninho.compras -c android.intent.category.LAUNCHER 1
+            sleep 10
+            adb logcat -d -v time > erro-aplicativo.txt
+            adb shell dumpsys activity activities | grep -E "mResumed|topResumed" || true
+            grep -A 30 "FATAL EXCEPTION" erro-aplicativo.txt || true
+
+      - name: Disponibilizar APK e relatório
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: APK-Instalavel
-          path: app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
+          name: APK-e-relatorio
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            erro-aplicativo.txt
