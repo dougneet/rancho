@@ -1,25 +1,76 @@
-name: Publicar banco de precos
+
+name: Atualizar e publicar preços
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'dados/precos.json'
-      - '.github/workflows/publicar-precos.yml'
+  schedule:
+    # 6 horas da manhã no horário de Brasília
+    - cron: '0 9 * * *'
 
   workflow_dispatch:
 
+  push:
+    branches:
+      - main
+    paths:
+      - 'dados/precos.json'
+      - 'scripts/coletar_precos.py'
+      - '.github/workflows/publicar-precos.yml'
+
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: atualizacao-precos
+  cancel-in-progress: false
 
 jobs:
+  coletar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Buscar preços automaticamente
+        run: python scripts/coletar_precos.py
+        continue-on-error: true
+
+      - name: Salvar preços atualizados no GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add dados/precos.json
+
+          if git diff --cached --quiet; then
+            echo "Nenhuma alteração no banco."
+          else
+            git commit -m "Atualização automática dos preços"
+            git push
+          fi
+
+      - name: Preparar preços para publicação
+        run: |
+          mkdir -p public
+          cp dados/precos.json public/precos.json
+
+      - name: Preparar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Enviar preços para publicação
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
   publicar:
+    needs: coletar
     runs-on: ubuntu-latest
 
     environment:
@@ -27,13 +78,6 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
 
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/configure-pages@v5
-
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dados
-
-      - id: deploy
+      - name: Publicar preços
+        id: deploy
         uses: actions/deploy-pages@v4
