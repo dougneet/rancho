@@ -1,13 +1,75 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#172554"><title>Meu Caderninho de Compras</title>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172554">
+<title>Rancho do Mês</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#172033;font-family:system-ui,sans-serif}header{background:linear-gradient(135deg,#172554,#1d4ed8);color:white;padding:25px 18px;border-radius:0 0 25px 25px}header>div,main{max-width:720px;margin:auto}h1{font-size:26px}main{padding:14px}.panel{background:white;border-radius:20px;padding:17px;margin-bottom:14px;box-shadow:0 8px 24px #1725540c}h2{font-size:17px}button,input,select{font:inherit;border:1px solid #e5eaf2;border-radius:12px;padding:11px}button{cursor:pointer;font-weight:bold;background:#2563eb;color:white;border:0}.soft{background:#eff6ff;color:#1d4ed8}.danger{background:#fff1f2;color:#be123c}.add,.actions{display:flex;gap:8px}.add input{flex:1;min-width:0}.stats{display:flex;gap:10px;margin-top:15px}.stat{flex:1;background:#eff6ff;padding:13px;border-radius:15px}.stat strong{display:block;font-size:21px}.progress{height:9px;background:#e5eaf2;border-radius:10px;margin-top:14px;overflow:hidden}#bar{height:100%;background:#16a34a}.item{display:grid;grid-template-columns:24px minmax(0,1fr) 90px 32px;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid #eee}.item input{min-width:0;width:100%}.item input[type=checkbox]{width:19px;height:19px}.done{text-decoration:line-through;color:#94a3b8}.delete{background:none;color:#be123c;font-size:22px;padding:0}.muted,small{color:#64748b;font-size:13px}.auth{position:fixed;inset:0;background:linear-gradient(145deg,#172554,#1d4ed8);display:flex;align-items:center;justify-content:center;padding:20px;z-index:99}.authbox,.dialog{background:white;border-radius:24px;padding:25px;width:100%;max-width:390px}.authbox input,.authbox button,.dialog input{width:100%;margin:7px 0}.overlay{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:20px;z-index:9999}.buttons{display:flex;justify-content:flex-end;gap:10px;margin-top:15px}.hidden{display:none!important}
-</style></head><body>
+*{box-sizing:border-box}
+body{margin:0;padding-top:max(24px,env(safe-area-inset-top));background:#f4f7fb;color:#172033;font-family:system-ui,sans-serif}
+header{background:linear-gradient(135deg,#172554,#1d4ed8);color:white;padding:25px 18px;border-radius:0 0 25px 25px}
+header>div,main{max-width:720px;margin:auto}
+h1{font-size:26px}
+main{padding:14px}
+.panel{background:white;border-radius:20px;padding:17px;margin-bottom:14px;box-shadow:0 8px 24px #1725540c}
+h2{font-size:17px}
+button,input,select{font:inherit;border:1px solid #e5eaf2;border-radius:12px;padding:11px}
+button{cursor:pointer;font-weight:bold;background:#2563eb;color:white;border:0}
+.soft{background:#eff6ff;color:#1d4ed8}.danger{background:#fff1f2;color:#be123c}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.add{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:8px}
+.add #productName{grid-column:1/-1}
+.add .wide{grid-column:1/-1}
+.add input,.add select{width:100%;min-width:0}
+.add button{grid-column:1/-1}
+.field-label{display:block;font-size:12px;color:#64748b;margin:3px 0 5px}
+.quantity-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.size-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stats{display:flex;gap:10px;margin-top:15px}
+.stat{flex:1;background:#eff6ff;padding:13px;border-radius:15px}
+.stat strong{display:block;font-size:21px}
+.progress{height:9px;background:#e5eaf2;border-radius:10px;margin-top:14px;overflow:hidden}
+#bar{height:100%;background:#16a34a}
+.item{display:grid;grid-template-columns:24px minmax(0,1fr) 90px 32px;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid #eee}
+.item input{min-width:0;width:100%}.item input[type=checkbox]{width:19px;height:19px}
+.item-info{min-width:0}.item-name{display:block;overflow-wrap:anywhere}
+.item-detail{display:block;color:#64748b;font-size:12px;margin-top:3px}
+.done{text-decoration:line-through;color:#94a3b8}
+.delete{background:none;color:#be123c;font-size:22px;padding:0}
+.muted,small{color:#64748b;font-size:13px}
+.auth{position:fixed;inset:0;background:linear-gradient(145deg,#172554,#1d4ed8);display:flex;align-items:center;justify-content:center;padding:20px;z-index:99}
+.authbox,.dialog{background:white;border-radius:24px;padding:25px;width:100%;max-width:390px}
+.authbox input,.authbox button,.dialog input{width:100%;margin:7px 0}
+.overlay{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:20px;z-index:9999}
+.buttons{display:flex;justify-content:flex-end;gap:10px;margin-top:15px}
+.hidden{display:none!important}
+@media(min-width:520px){.add{grid-template-columns:2fr 1fr 1fr 1fr}.add #productName{grid-column:1/-1}.add button{grid-column:1/-1}}
+</style>
+</head>
+<body>
 <div id="authScreen" class="auth"><div class="authbox"><h2 id="authTitle">Criar seu acesso</h2><p id="authDescription">Crie um usuário e uma senha neste aparelho.</p><form id="authForm"><input id="authUser" placeholder="Usuário" minlength="3" maxlength="32" required><input id="authPass" type="password" placeholder="Senha (mínimo 6 caracteres)" minlength="6" required><button id="authSubmit">Criar acesso</button></form><p id="authError" style="color:red"></p><small>Acesso local, sem recuperação pela internet.</small></div></div>
-<header><div><small style="color:white">Seu mercado, organizado</small><h1>Meu Caderninho 🛒</h1><p>Uma lista nova a cada mês, sem perder as antigas.</p><button id="logout" class="soft">Sair da conta</button></div></header>
-<main><section class="panel"><label>LISTA DO MÊS</label> <select id="month"></select> <button id="newMonth" class="soft">＋ Novo mês</button><div class="stats"><div class="stat"><small>Já comprados</small><strong id="count">0 de 0</strong></div><div class="stat"><small>Total comprado</small><strong id="total">R$ 0,00</strong></div></div><div class="progress"><div id="bar"></div></div><small id="progressText"></small></section>
-<section class="panel"><h2>Adicionar produto</h2><form id="addForm" class="add"><input id="productName" maxlength="70" placeholder="Ex.: arroz, leite, café..." required><button>Adicionar</button></form></section>
+<header><div><small style="color:white">Seu mercado, organizado</small><h1>Rancho do Mês 🛒</h1><p>Uma lista nova a cada mês, sem perder as antigas.</p><button id="logout" class="soft">Sair da conta</button></div></header>
+<main>
+<section class="panel"><label>LISTA DO MÊS</label> <select id="month"></select> <button id="newMonth" class="soft">＋ Novo mês</button><div class="stats"><div class="stat"><small>Já comprados</small><strong id="count">0 de 0</strong></div><div class="stat"><small>Total comprado</small><strong id="total">R$ 0,00</strong></div></div><div class="progress"><div id="bar"></div></div><small id="progressText"></small></section>
+<section class="panel">
+<h2>Adicionar produto</h2>
+<form id="addForm" class="add">
+<input id="productName" maxlength="70" placeholder="Ex.: arroz, leite, café..." required>
+<div><label class="field-label" for="productQty">Quantidade</label><input id="productQty" type="number" min="1" max="999" step="1" value="1" required></div>
+<div><label class="field-label" for="packageType">Tipo de embalagem</label><select id="packageType"><option value="">Unidade</option><option>saco</option><option>pacote</option><option>cartela</option><option>caixa</option><option>garrafa</option><option>lata</option><option>fardo</option><option value="outro">Outro...</option></select></div>
+<div><label class="field-label" for="packageSize">Tamanho (opcional)</label><input id="packageSize" type="number" min="0.01" max="99999" step="any" placeholder="Ex.: 5"></div>
+<div><label class="field-label" for="measureUnit">Medida</label><select id="measureUnit"><option>kg</option><option>g</option><option>L</option><option>ml</option><option>unidades</option><option>ovos</option><option value="outro">Outra...</option></select></div>
+<div id="customFieldsWrap" class="wide hidden">
+<label class="field-label" for="customType">Outra embalagem</label><input id="customType" maxlength="20" placeholder="Ex.: bandeja, pote...">
+<label class="field-label" for="customMeasure">Outra medida</label><input id="customMeasure" maxlength="20" placeholder="Ex.: metros, folhas...">
+</div>
+<button>Adicionar à lista</button>
+</form>
+<small>Exemplo: 2 sacos de 5 kg ou 3 cartelas de ovos.</small>
+</section>
 <section class="panel"><h2>Minha lista</h2><small id="remaining"></small><div id="items"></div><small>Marque quando comprar e informe o preço.</small></section>
-<section class="panel"><h2>Opções da lista</h2><div class="actions"><button class="soft" id="copyList">Copiar lista para outro mês</button><button class="danger" id="clearChecks">Desmarcar tudo</button></div></section></main>
+<section class="panel"><h2>Opções da lista</h2><div class="actions"><button class="soft" id="copyList">Copiar lista para outro mês</button><button class="danger" id="clearChecks">Desmarcar tudo</button></div></section>
+</main>
 <script>
 const $=id=>document.getElementById(id),KEY='meuCaderninhoCompras_v1',AUTH='meuCaderninhoAuth_v1';
 const id=()=>globalThis.crypto?.randomUUID?.()||Date.now()+Math.random().toString();
@@ -17,6 +79,12 @@ const fmt=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 let db={};try{db=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
 let active=key(new Date());db[active]||={items:[]};
 function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function itemCopy(x){return {id:id(),name:x.name,done:false,price:'',qty:x.qty||1,size:x.size||'',unit:x.unit||'kg',packType:x.packType||''}}
+function quantityLabel(item){
+ const qty=Number(item.qty)||1, size=String(item.size||'').trim(), type=String(item.packType||'').trim(), unit=item.unit||'kg';
+ const pack=type ? `${type}${qty>1 && !type.endsWith('s') ? 's' : ''}` : 'unidades';
+ return size ? `${qty} ${pack} de ${size} ${unit}` : `${qty} ${pack}`;
+}
 function dialog(title,message,{input=false,value='',confirm='Confirmar',action}={}){
  const bg=document.createElement('div');bg.className='overlay';
  const box=document.createElement('div');box.className='dialog';
@@ -35,21 +103,46 @@ function render(){
  $('count').textContent=bought.length+' de '+list.length;$('total').textContent=fmt(sum);$('remaining').textContent=(list.length-bought.length)+' pendentes';
  const pct=list.length?Math.round(100*bought.length/list.length):0;$('bar').style.width=pct+'%';$('progressText').textContent=list.length?pct+'% da lista concluída':'Sua lista está esperando as primeiras compras.';
  const root=$('items');root.replaceChildren();if(!list.length){root.textContent='Sua lista está vazia.';return}
- list.forEach(item=>{const row=document.createElement('div');row.className='item';
- const check=document.createElement('input');check.type='checkbox';check.checked=item.done;check.onchange=()=>{item.done=check.checked;save();render()};
- const name=document.createElement('span');name.className=item.done?'done':'';name.textContent=item.name;
- const price=document.createElement('input');price.inputMode='decimal';price.placeholder='R$ 0,00';price.value=item.price;price.onchange=()=>{item.price=price.value.replace(/[^0-9,.]/g,'');save();render()};
- const del=document.createElement('button');del.className='delete';del.textContent='×';del.setAttribute('aria-label','Excluir '+item.name);del.onclick=()=>{const month=active;dialog('Excluir produto?','Deseja excluir "'+item.name+'"?',{confirm:'Excluir',action:()=>{db[month].items=db[month].items.filter(x=>x.id!==item.id);save();render()}})};
- row.append(check,name,price,del);root.append(row)});
+ list.forEach(item=>{
+  const row=document.createElement('div');row.className='item';
+  const check=document.createElement('input');check.type='checkbox';check.checked=item.done;check.onchange=()=>{item.done=check.checked;save();render()};
+  const info=document.createElement('div');info.className='item-info';
+  const name=document.createElement('span');name.className='item-name'+(item.done?' done':'');name.textContent=item.name;
+  const detail=document.createElement('small');detail.className='item-detail';detail.textContent=quantityLabel(item);
+  info.append(name,detail);
+  const price=document.createElement('input');price.inputMode='decimal';price.placeholder='R$ 0,00';price.value=item.price||'';price.onchange=()=>{item.price=price.value.replace(/[^0-9,.]/g,'');save();render()};
+  const del=document.createElement('button');del.className='delete';del.textContent='×';del.setAttribute('aria-label','Excluir '+item.name);del.onclick=()=>{const month=active;dialog('Excluir produto?','Deseja excluir "'+item.name+'"?',{confirm:'Excluir',action:()=>{db[month].items=db[month].items.filter(x=>x.id!==item.id);save();render()}})};
+  row.append(check,info,price,del);root.append(row)
+ });
 }
-$('addForm').onsubmit=e=>{e.preventDefault();let name=$('productName').value.trim();if(!name)return;db[active].items.push({id:id(),name,done:false,price:''});$('productName').value='';save();render()};
+function toggleCustomFields(){
+ const custom=$('packageType').value==='outro'||$('measureUnit').value==='outro';
+ $('customFieldsWrap').classList.toggle('hidden',!custom);
+}
+$('packageType').onchange=toggleCustomFields;
+$('measureUnit').onchange=toggleCustomFields;
+$('addForm').onsubmit=e=>{
+ e.preventDefault();
+ const name=$('productName').value.trim(),qty=Math.max(1,Math.floor(Number($('productQty').value)||1));
+ const size=$('packageSize').value.trim();
+ const packType=$('packageType').value==='outro'?$('customType').value.trim():$('packageType').value;
+ const unit=$('measureUnit').value==='outro'?$('customMeasure').value.trim():$('measureUnit').value;
+ if(!name)return;
+ if($('packageType').value==='outro'&&!packType){alert('Digite o tipo de embalagem.');return}
+ if($('measureUnit').value==='outro'&&!unit){alert('Digite a unidade de medida.');return}
+ db[active].items.push({id:id(),name,done:false,price:'',qty,size,unit,packType});
+ $('productName').value='';$('productQty').value='1';$('packageSize').value='';$('packageType').value='';$('measureUnit').value='kg';$('customType').value='';$('customMeasure').value='';$('customFieldsWrap').classList.add('hidden');
+ save();render();
+};
 $('month').onchange=e=>{active=e.target.value;render()};
-$('newMonth').onclick=()=>{let d=new Date();d.setMonth(d.getMonth()+1);let k=key(d);if(!db[k]){let source=Object.keys(db).sort().filter(x=>x<k).pop()||active;db[k]={items:db[source].items.map(x=>({id:id(),name:x.name,done:false,price:''}))};save()}active=k;render()};
-$('copyList').onclick=()=>dialog('Copiar lista','Digite o mês de destino no formato AAAA-MM:',{input:true,confirm:'Copiar',action:v=>{v=v.trim();if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(v)){alert('Mês inválido');return false}const copy=()=>{db[v]={items:db[active].items.map(x=>({id:id(),name:x.name,done:false,price:''}))};active=v;save();render()};if(db[v])dialog('Substituir lista?','A lista deste mês será substituída.',{action:copy});else copy()}});
+$('newMonth').onclick=()=>{let d=new Date();d.setMonth(d.getMonth()+1);let k=key(d);if(!db[k]){let source=Object.keys(db).sort().filter(x=>x<k).pop()||active;db[k]={items:db[source].items.map(itemCopy)};save()}active=k;render()};
+$('copyList').onclick=()=>dialog('Copiar lista','Digite o mês de destino no formato AAAA-MM:',{input:true,confirm:'Copiar',action:v=>{v=v.trim();if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(v)){alert('Mês inválido');return false}const copy=()=>{db[v]={items:db[active].items.map(itemCopy)};active=v;save();render()};if(db[v])dialog('Substituir lista?','A lista deste mês será substituída.',{action:copy});else copy()}});
 $('clearChecks').onclick=()=>{db[active].items.forEach(x=>x.done=false);save();render()};
 const enc=new TextEncoder();
 async function hashPassword(password,salt){const material=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:Uint8Array.from(atob(salt),c=>c.charCodeAt(0)),iterations:180000,hash:'SHA-256'},material,256);return Array.from(new Uint8Array(bits),b=>b.toString(16).padStart(2,'0')).join('')}
 function showLogin(){const saved=localStorage.getItem(AUTH);$('authScreen').classList.remove('hidden');$('authTitle').textContent=saved?'Entrar no caderninho':'Criar seu acesso';$('authSubmit').textContent=saved?'Entrar':'Criar acesso';$('authUser').value=saved?JSON.parse(saved).username:'';$('authUser').readOnly=!!saved;$('authPass').value='';$('authError').textContent=''}
 $('authForm').onsubmit=async e=>{e.preventDefault();$('authSubmit').disabled=true;try{const user=$('authUser').value.trim(),pass=$('authPass').value,saved=localStorage.getItem(AUTH);if(saved){const a=JSON.parse(saved);if(user!==a.username||await hashPassword(pass,a.salt)!==a.hash)throw Error('Usuário ou senha incorretos.')}else{if(user.length<3||pass.length<6)throw Error('Usuário ou senha muito curtos.');const salt=btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))));localStorage.setItem(AUTH,JSON.stringify({username:user,salt,hash:await hashPassword(pass,salt)}))}$('authScreen').classList.add('hidden')}catch(err){$('authError').textContent=err.message}finally{$('authSubmit').disabled=false}};
 $('logout').onclick=showLogin;showLogin();render();
-</script></body></html>
+</script>
+</body>
+</html>
