@@ -2,6 +2,24 @@
   "schemaVersion": 1,
   "offers": [
     {
+      "name": "Açúcar Alto Alegre Refinado 1 kg",
+      "price": 3.99,
+      "store": "Macroatacado Treichel · loja online",
+      "validFrom": "2026-12-30",
+      "validUntil": "2026-12-30",
+      "source": "https://delivery.atacadotreichel.com.br/",
+      "type": "Preço online consultado hoje"
+    },
+    {
+      "name": "Arroz Branco Tipo 1 Tordilho 5 kg",
+      "price": 20.39,
+      "store": "Macroatacado Treichel · loja online",
+      "validFrom": "2026-12-30",
+      "validUntil": "2026-12-30",
+      "source": "https://delivery.atacadotreichel.com.br/",
+      "type": "Preço online consultado hoje"
+    },
+    {
       "name": "Arroz Kicaldo Tipo 1 5 kg",
       "price": 19.29,
       "store": "Atacadão Pelotas · encarte regional (confirmar disponibilidade na unidade Fragata)",
@@ -12,8 +30,74 @@
       "requires": "Preço publicado no encarte; estoque sujeito à loja."
     },
     {
-      "name": "Óleo de Soja Liza 900 ml",
-      "price": 7.29,
+      "name": "Arroz Recanto Tipo 1 5 kg",
+      "price": 20.49,
+      "store": "Supermercado Nicolini · loja online Pelotas",
+      "validFrom": "2026-12-30",
+      "validUntil": "2026-12-30",
+      "source": "https://pelotas.supernicolini.net.br/categoria-produto/PRODUTOS-DA-CESTA-BASICA/page/2/",
+      "type": "Preço online consultado hoje"
+    },
+    {
+      "name": "Arroz Tordilho Branco Tipo 1 2 kg",
+      "price": 9.29,
+      "store": "Supermercado Nicolini · loja online Pelotas",
+      "validFrom": "2026-12-30",
+      "validUntil": "2026-12-30",
+      "source": "https://pelotas.supernicolini.com.br/",
+      "type": "Preço online consultado hoje"
+    },
+    {
+      "name": "Batata Rosa kg",
+      "price": 4.39,
+      "store": "Macroatacado Treichel · loja online",
+      "validFrom": "2026-12-30",
+      "validUntil": "2026-12-30",
+      "source": "https://delivery.atacadotreichel.com.br/",
+      "type": "Oferta do dia",
+      "requires": "Preço por kg exibido na loja online; item pode ser vendido por peso aproximado."
+    },
+    {
+      "name": "Carne Moída 1ª kg",
+      "price": 39.9,
+      "store": "Guanabara Dom Pedro · loja online",
+      "validFrom": "2026-12-30",
+      "validUntil": "2026-12-30",
+      "source": "https://www.smguanabaraonline.com.br/",
+      "type": "Oferta do dia"
+    },
+    {
+      "name": "Cebola kg",
+      "price": 6.99,
+      "store": "Guanabara Dom Pedro · loja online",
+      "validFrom": "2026-12-30",
+      "validUntil": "2026-12-30",
+      "source": "https://www.smguanabaraonline.com.br/",
+      "type": "Oferta do dia",
+      "requires": "Preço Clube; limite de 10 kg por CPF."
+    },
+    {
+      "name": "Coca-Cola 2,5 L",
+      "price": 10.49,
+      "store": "Atacadão Pelotas · encarte/app (confirmar disponibilidade na unidade Fragata)",
+      "validFrom": "2026-12-29",
+      "validUntil": "2026-12-31",
+      "source": "https://www.atacadao.com.br/folheto/1DOXN6vBSQDoPT2Ach7a4WtB--R6mGFwl#page=1",
+      "type": "Oferta ativada no app",
+      "requires": "Exige ativação da oferta no aplicativo."
+    },
+    {
+      "name": "Creme de Leite Nata Doceoli 280 g",
+      "price": 6.99,
+      "store": "Supermercado Nicolini · loja online Pelotas",
+      "validFrom": "2026-12-30",
+      "validUntil": "2026-12-30",
+      "source": "https://pelotas.supernicolini.com.br/",
+      "type": "Preço online consultado hoje"
+    },
+    {
+      "name": "Creme de Leite Nestlé 300 g",
+      "price": 6.99,
       "store": "Atacadão Pelotas · encarte regional (confirmar disponibilidade na unidade Fragata)",
       "validFrom": "2026-12-29",
       "validUntil": "2026-12-31",
@@ -39,13 +123,31 @@
       "type": "Oferta de encarte"
     },
     {
-      "name": "Creme de Leite Nestlé 300 g",
-      "price": 6.99,
-      "store": "Atacadão Pelotas · encarte regional (confirmar disponibilidade na unidade Fragata)",
-      "validFrom": "2026-12-29",
-      "validUntil": "2026-12-31",
-      "source": "https://www.atacadao.com.br/folheto/1DOXN6vBSQDoPT2Ach7a4WtB--R6mGFwl#page=1",
-      "type": "Oferta de encarte"
+      "name": "Farinha de Trigo Gardenia 1 kg",
+      "price": 3.05,
+      "store": "Supermercado Nicolini · loja online Pelotas",
+      "validFrom": "2026-12-30",
+      "validUntil": "2026-12-30",
+      "source": "https://pelotas.supernicolini.net.br/categoria-produto/PRODUTOS-DA-CESTA-BASICA/page/2/",
+      "type": "Preço online consultado hoje"
+    },
+    {
+      "name": "Feijão Preto Tipo 1 Tordilho 1 kg",
+      "price": 7.26,
+      "store": "Macroatacado Treichel · loja online",
+      "validFrom": "2026-12-30",
+      "validUntil": "2026-12-30",
+      "source": "https://delivery.atacadotreichel.com.br/",
+      "type": "Preço online consultado hoje"
+    },
+    {
+      "name": "Laranja Suco kg",
+      "price": 2.59,
+      "store": "Macroatacado Treichel · loja online",
+      "validFrom": "2026-12-30",
+      "validUntil": "2026-12-30",
+      "source": "https://delivery.atacadotreichel.com.br/",
+      "type": "Oferta do dia"
     },
     {
       "name": "Leite Condensado Italac Semidesnatado 395 g",
@@ -55,56 +157,6 @@
       "validUntil": "2026-12-31",
       "source": "https://www.atacadao.com.br/folheto/1DOXN6vBSQDoPT2Ach7a4WtB--R6mGFwl#page=1",
       "type": "Oferta de encarte"
-    },
-    {
-      "name": "Coca-Cola 2,5 L",
-      "price": 10.99,
-      "store": "Atacadão Pelotas · encarte regional (confirmar disponibilidade na unidade Fragata)",
-      "validFrom": "2026-12-29",
-      "validUntil": "2026-12-31",
-      "source": "https://www.atacadao.com.br/folheto/1DOXN6vBSQDoPT2Ach7a4WtB--R6mGFwl#page=1",
-      "type": "Preço varejo/atacado",
-      "requires": "Com oferta ativada no app pode haver preço menor."
-    },
-    {
-      "name": "Coca-Cola 2,5 L",
-      "price": 10.49,
-      "store": "Atacadão Pelotas · encarte/app (confirmar disponibilidade na unidade Fragata)",
-      "validFrom": "2026-12-29",
-      "validUntil": "2026-12-31",
-      "source": "https://www.atacadao.com.br/folheto/1DOXN6vBSQDoPT2Ach7a4WtB--R6mGFwl#page=1",
-      "type": "Oferta ativada no app",
-      "requires": "Exige ativação da oferta no aplicativo."
-    },
-    {
-      "name": "Cebola kg",
-      "price": 6.99,
-      "store": "Guanabara Dom Pedro · loja online",
-      "validFrom": "2026-12-30",
-      "validUntil": "2026-12-30",
-      "source": "https://www.smguanabaraonline.com.br/",
-      "type": "Oferta do dia",
-      "requires": "Preço Clube; limite de 10 kg por CPF."
-    },
-    {
-      "name": "Mamão Formosa kg",
-      "price": 8.98,
-      "store": "Guanabara Dom Pedro · loja online",
-      "validFrom": "2026-12-30",
-      "validUntil": "2026-12-30",
-      "source": "https://www.smguanabaraonline.com.br/",
-      "type": "Oferta do dia",
-      "requires": "Preço Clube; limite de 10 kg por CPF."
-    },
-    {
-      "name": "Ovo Branco Pelotense 20 unidades",
-      "price": 9.98,
-      "store": "Guanabara Dom Pedro · loja online",
-      "validFrom": "2026-12-30",
-      "validUntil": "2026-12-30",
-      "source": "https://www.smguanabaraonline.com.br/",
-      "type": "Oferta do dia",
-      "requires": "Preço Clube; limite de 10 unidades por CPF."
     },
     {
       "name": "Maionese Hellmanns Sachê 200 g",
@@ -117,50 +169,23 @@
       "requires": "Oferta online; limite de 6 unidades por CPF."
     },
     {
-      "name": "Sabonete Phebo Glicerina Lavanda 90 g",
+      "name": "Maionese Liza Caseira Tradicional Sachê 400 g",
       "price": 4.99,
-      "store": "Guanabara Dom Pedro · loja online",
-      "validFrom": "2026-12-30",
-      "validUntil": "2026-12-30",
-      "source": "https://www.smguanabaraonline.com.br/",
-      "type": "Oferta do dia"
-    },
-    {
-      "name": "Batata Rosa kg",
-      "price": 4.99,
-      "store": "Guanabara Dom Pedro · loja online",
-      "validFrom": "2026-12-30",
-      "validUntil": "2026-12-30",
-      "source": "https://www.smguanabaraonline.com.br/",
-      "type": "Oferta do dia"
-    },
-    {
-      "name": "Carne Moída 1ª kg",
-      "price": 39.9,
-      "store": "Guanabara Dom Pedro · loja online",
-      "validFrom": "2026-12-30",
-      "validUntil": "2026-12-30",
-      "source": "https://www.smguanabaraonline.com.br/",
-      "type": "Oferta do dia"
-    },
-    {
-      "name": "Batata Rosa kg",
-      "price": 4.39,
       "store": "Macroatacado Treichel · loja online",
       "validFrom": "2026-12-30",
       "validUntil": "2026-12-30",
       "source": "https://delivery.atacadotreichel.com.br/",
+      "type": "Oferta do dia"
+    },
+    {
+      "name": "Mamão Formosa kg",
+      "price": 8.98,
+      "store": "Guanabara Dom Pedro · loja online",
+      "validFrom": "2026-12-30",
+      "validUntil": "2026-12-30",
+      "source": "https://www.smguanabaraonline.com.br/",
       "type": "Oferta do dia",
-      "requires": "Preço por kg exibido na loja online; item pode ser vendido por peso aproximado."
-    },
-    {
-      "name": "Laranja Suco kg",
-      "price": 2.59,
-      "store": "Macroatacado Treichel · loja online",
-      "validFrom": "2026-12-30",
-      "validUntil": "2026-12-30",
-      "source": "https://delivery.atacadotreichel.com.br/",
-      "type": "Oferta do dia"
+      "requires": "Preço Clube; limite de 10 kg por CPF."
     },
     {
       "name": "Manga Tommy kg",
@@ -172,23 +197,63 @@
       "type": "Oferta do dia"
     },
     {
-      "name": "Maionese Liza Caseira Tradicional Sachê 400 g",
-      "price": 4.99,
-      "store": "Macroatacado Treichel · loja online",
-      "validFrom": "2026-12-30",
-      "validUntil": "2026-12-30",
-      "source": "https://delivery.atacadotreichel.com.br/",
-      "type": "Oferta do dia"
-    },
-    {
-      "name": "Feijão Preto Tipo 1 Tordilho 1 kg",
-      "price": 7.26,
+      "name": "Óleo de Soja Coamo 900 ml",
+      "price": 7.99,
       "store": "Macroatacado Treichel · loja online",
       "validFrom": "2026-12-30",
       "validUntil": "2026-12-30",
       "source": "https://delivery.atacadotreichel.com.br/",
       "type": "Preço online consultado hoje"
     },
+    {
+      "name": "Óleo de Soja Liza 900 ml",
+      "price": 7.29,
+      "store": "Atacadão Pelotas · encarte regional (confirmar disponibilidade na unidade Fragata)",
+      "validFrom": "2026-12-29",
+      "validUntil": "2026-12-31",
+      "source": "https://www.atacadao.com.br/folheto/1DOXN6vBSQDoPT2Ach7a4WtB--R6mGFwl#page=1",
+      "type": "Oferta de encarte"
+    },
+    {
+      "name": "Ovo Branco Pelotense 20 unidades",
+      "price": 9.98,
+      "store": "Guanabara Dom Pedro · loja online",
+      "validFrom": "2026-12-30",
+      "validUntil": "2026-12-30",
+      "source": "https://www.smguanabaraonline.com.br/",
+      "type": "Oferta do dia",
+      "requires": "Preço Clube; limite de 10 unidades por CPF."
+    },
+    {
+      "name": "Sabonete Phebo Glicerina Lavanda 90 g",
+      "price": 4.99,
+      "store": "Guanabara Dom Pedro · loja online",
+      "validFrom": "2026-12-30",
+      "validUntil": "2026-12-30",
+      "source": "https://www.smguanabaraonline.com.br/",
+      "type": "Oferta do dia"
+    },
+    {
+      "name": "Coca-Cola 2,5 L",
+      "price": 10.99,
+      "store": "Atacadão Pelotas · encarte regional (confirmar disponibilidade na unidade Fragata)",
+      "validFrom": "2026-12-29",
+      "validUntil": "2026-12-31",
+      "source": "https://www.atacadao.com.br/folheto/1DOXN6vBSQDoPT2Ach7a4WtB--R6mGFwl#page=1",
+      "type": "Preço varejo/atacado",
+      "requires": "Com oferta ativada no app pode haver preço menor."
+    },
+    {
+      "name": "Batata Rosa kg",
+      "price": 4.99,
+      "store": "Guanabara Dom Pedro · loja online",
+      "validFrom": "2026-12-30",
+      "validUntil": "2026-12-30",
+      "source": "https://www.smguanabaraonline.com.br/",
+      "type": "Oferta do dia"
+    }
+  ],
+  "bestOffers": [
     {
       "name": "Açúcar Alto Alegre Refinado 1 kg",
       "price": 3.99,
@@ -208,12 +273,22 @@
       "type": "Preço online consultado hoje"
     },
     {
-      "name": "Óleo de Soja Coamo 900 ml",
-      "price": 7.99,
-      "store": "Macroatacado Treichel · loja online",
+      "name": "Arroz Kicaldo Tipo 1 5 kg",
+      "price": 19.29,
+      "store": "Atacadão Pelotas · encarte regional (confirmar disponibilidade na unidade Fragata)",
+      "validFrom": "2026-12-29",
+      "validUntil": "2026-12-31",
+      "source": "https://www.atacadao.com.br/folheto/1DOXN6vBSQDoPT2Ach7a4WtB--R6mGFwl#page=1",
+      "type": "Oferta de encarte",
+      "requires": "Preço publicado no encarte; estoque sujeito à loja."
+    },
+    {
+      "name": "Arroz Recanto Tipo 1 5 kg",
+      "price": 20.49,
+      "store": "Supermercado Nicolini · loja online Pelotas",
       "validFrom": "2026-12-30",
       "validUntil": "2026-12-30",
-      "source": "https://delivery.atacadotreichel.com.br/",
+      "source": "https://pelotas.supernicolini.net.br/categoria-produto/PRODUTOS-DA-CESTA-BASICA/page/2/",
       "type": "Preço online consultado hoje"
     },
     {
@@ -226,13 +301,79 @@
       "type": "Preço online consultado hoje"
     },
     {
-      "name": "Arroz Recanto Tipo 1 5 kg",
-      "price": 20.49,
+      "name": "Batata Rosa kg",
+      "price": 4.39,
+      "store": "Macroatacado Treichel · loja online",
+      "validFrom": "2026-12-30",
+      "validUntil": "2026-12-30",
+      "source": "https://delivery.atacadotreichel.com.br/",
+      "type": "Oferta do dia",
+      "requires": "Preço por kg exibido na loja online; item pode ser vendido por peso aproximado."
+    },
+    {
+      "name": "Carne Moída 1ª kg",
+      "price": 39.9,
+      "store": "Guanabara Dom Pedro · loja online",
+      "validFrom": "2026-12-30",
+      "validUntil": "2026-12-30",
+      "source": "https://www.smguanabaraonline.com.br/",
+      "type": "Oferta do dia"
+    },
+    {
+      "name": "Cebola kg",
+      "price": 6.99,
+      "store": "Guanabara Dom Pedro · loja online",
+      "validFrom": "2026-12-30",
+      "validUntil": "2026-12-30",
+      "source": "https://www.smguanabaraonline.com.br/",
+      "type": "Oferta do dia",
+      "requires": "Preço Clube; limite de 10 kg por CPF."
+    },
+    {
+      "name": "Coca-Cola 2,5 L",
+      "price": 10.49,
+      "store": "Atacadão Pelotas · encarte/app (confirmar disponibilidade na unidade Fragata)",
+      "validFrom": "2026-12-29",
+      "validUntil": "2026-12-31",
+      "source": "https://www.atacadao.com.br/folheto/1DOXN6vBSQDoPT2Ach7a4WtB--R6mGFwl#page=1",
+      "type": "Oferta ativada no app",
+      "requires": "Exige ativação da oferta no aplicativo."
+    },
+    {
+      "name": "Creme de Leite Nata Doceoli 280 g",
+      "price": 6.99,
       "store": "Supermercado Nicolini · loja online Pelotas",
       "validFrom": "2026-12-30",
       "validUntil": "2026-12-30",
-      "source": "https://pelotas.supernicolini.net.br/categoria-produto/PRODUTOS-DA-CESTA-BASICA/page/2/",
+      "source": "https://pelotas.supernicolini.com.br/",
       "type": "Preço online consultado hoje"
+    },
+    {
+      "name": "Creme de Leite Nestlé 300 g",
+      "price": 6.99,
+      "store": "Atacadão Pelotas · encarte regional (confirmar disponibilidade na unidade Fragata)",
+      "validFrom": "2026-12-29",
+      "validUntil": "2026-12-31",
+      "source": "https://www.atacadao.com.br/folheto/1DOXN6vBSQDoPT2Ach7a4WtB--R6mGFwl#page=1",
+      "type": "Oferta de encarte"
+    },
+    {
+      "name": "Farinha de Mandioca Yoki Temperada 400 g",
+      "price": 3.99,
+      "store": "Atacadão Pelotas · encarte regional (confirmar disponibilidade na unidade Fragata)",
+      "validFrom": "2026-12-29",
+      "validUntil": "2026-12-31",
+      "source": "https://www.atacadao.com.br/folheto/1DOXN6vBSQDoPT2Ach7a4WtB--R6mGFwl#page=1",
+      "type": "Oferta de encarte"
+    },
+    {
+      "name": "Farinha de Mandioca Yoki Temperada 800 g",
+      "price": 7.98,
+      "store": "Atacadão Pelotas · encarte regional (confirmar disponibilidade na unidade Fragata)",
+      "validFrom": "2026-12-29",
+      "validUntil": "2026-12-31",
+      "source": "https://www.atacadao.com.br/folheto/1DOXN6vBSQDoPT2Ach7a4WtB--R6mGFwl#page=1",
+      "type": "Oferta de encarte"
     },
     {
       "name": "Farinha de Trigo Gardenia 1 kg",
@@ -244,13 +385,107 @@
       "type": "Preço online consultado hoje"
     },
     {
-      "name": "Creme de Leite Nata Doceoli 280 g",
-      "price": 6.99,
-      "store": "Supermercado Nicolini · loja online Pelotas",
+      "name": "Feijão Preto Tipo 1 Tordilho 1 kg",
+      "price": 7.26,
+      "store": "Macroatacado Treichel · loja online",
       "validFrom": "2026-12-30",
       "validUntil": "2026-12-30",
-      "source": "https://pelotas.supernicolini.com.br/",
+      "source": "https://delivery.atacadotreichel.com.br/",
       "type": "Preço online consultado hoje"
+    },
+    {
+      "name": "Laranja Suco kg",
+      "price": 2.59,
+      "store": "Macroatacado Treichel · loja online",
+      "validFrom": "2026-12-30",
+      "validUntil": "2026-12-30",
+      "source": "https://delivery.atacadotreichel.com.br/",
+      "type": "Oferta do dia"
+    },
+    {
+      "name": "Leite Condensado Italac Semidesnatado 395 g",
+      "price": 5.79,
+      "store": "Atacadão Pelotas · encarte regional (confirmar disponibilidade na unidade Fragata)",
+      "validFrom": "2026-12-29",
+      "validUntil": "2026-12-31",
+      "source": "https://www.atacadao.com.br/folheto/1DOXN6vBSQDoPT2Ach7a4WtB--R6mGFwl#page=1",
+      "type": "Oferta de encarte"
+    },
+    {
+      "name": "Maionese Hellmanns Sachê 200 g",
+      "price": 2.99,
+      "store": "Guanabara Dom Pedro · loja online",
+      "validFrom": "2026-12-30",
+      "validUntil": "2026-12-30",
+      "source": "https://www.smguanabaraonline.com.br/",
+      "type": "Oferta do dia",
+      "requires": "Oferta online; limite de 6 unidades por CPF."
+    },
+    {
+      "name": "Maionese Liza Caseira Tradicional Sachê 400 g",
+      "price": 4.99,
+      "store": "Macroatacado Treichel · loja online",
+      "validFrom": "2026-12-30",
+      "validUntil": "2026-12-30",
+      "source": "https://delivery.atacadotreichel.com.br/",
+      "type": "Oferta do dia"
+    },
+    {
+      "name": "Mamão Formosa kg",
+      "price": 8.98,
+      "store": "Guanabara Dom Pedro · loja online",
+      "validFrom": "2026-12-30",
+      "validUntil": "2026-12-30",
+      "source": "https://www.smguanabaraonline.com.br/",
+      "type": "Oferta do dia",
+      "requires": "Preço Clube; limite de 10 kg por CPF."
+    },
+    {
+      "name": "Manga Tommy kg",
+      "price": 6.99,
+      "store": "Macroatacado Treichel · loja online",
+      "validFrom": "2026-12-30",
+      "validUntil": "2026-12-30",
+      "source": "https://delivery.atacadotreichel.com.br/",
+      "type": "Oferta do dia"
+    },
+    {
+      "name": "Óleo de Soja Coamo 900 ml",
+      "price": 7.99,
+      "store": "Macroatacado Treichel · loja online",
+      "validFrom": "2026-12-30",
+      "validUntil": "2026-12-30",
+      "source": "https://delivery.atacadotreichel.com.br/",
+      "type": "Preço online consultado hoje"
+    },
+    {
+      "name": "Óleo de Soja Liza 900 ml",
+      "price": 7.29,
+      "store": "Atacadão Pelotas · encarte regional (confirmar disponibilidade na unidade Fragata)",
+      "validFrom": "2026-12-29",
+      "validUntil": "2026-12-31",
+      "source": "https://www.atacadao.com.br/folheto/1DOXN6vBSQDoPT2Ach7a4WtB--R6mGFwl#page=1",
+      "type": "Oferta de encarte"
+    },
+    {
+      "name": "Ovo Branco Pelotense 20 unidades",
+      "price": 9.98,
+      "store": "Guanabara Dom Pedro · loja online",
+      "validFrom": "2026-12-30",
+      "validUntil": "2026-12-30",
+      "source": "https://www.smguanabaraonline.com.br/",
+      "type": "Oferta do dia",
+      "requires": "Preço Clube; limite de 10 unidades por CPF."
+    },
+    {
+      "name": "Sabonete Phebo Glicerina Lavanda 90 g",
+      "price": 4.99,
+      "store": "Guanabara Dom Pedro · loja online",
+      "validFrom": "2026-12-30",
+      "validUntil": "2026-12-30",
+      "source": "https://www.smguanabaraonline.com.br/",
+      "type": "Oferta do dia"
     }
-  ]
+  ],
+  "lastUpdate": "2026-12-30"
 }
