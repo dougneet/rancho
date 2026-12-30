@@ -1,10 +1,15 @@
+
 package br.com.meucaderninho.compras;
 
 import android.app.Activity;
 import android.os.Bundle;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.webkit.WebViewClient;
 import android.webkit.WebChromeClient;
+import android.webkit.ConsoleMessage;
+import android.util.Log;
+import android.graphics.Color;
 
 public class MainActivity extends Activity {
 
@@ -20,12 +25,24 @@ public class MainActivity extends Activity {
 
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
+        settings.setDatabaseEnabled(true);
         settings.setAllowFileAccess(true);
         settings.setAllowContentAccess(false);
-        settings.setAllowFileAccessFromFileURLs(false);
-        settings.setAllowUniversalAccessFromFileURLs(false);
+        settings.setJavaScriptCanOpenWindowsAutomatically(false);
+        settings.setSupportMultipleWindows(false);
 
-        web.setWebChromeClient(new WebChromeClient());
+        web.setBackgroundColor(Color.WHITE);
+        web.setWebViewClient(new WebViewClient());
+
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onConsoleMessage(ConsoleMessage message) {
+                Log.d("RanchoWebView",
+                    message.message() + " Linha: " +
+                    message.lineNumber());
+                return true;
+            }
+        });
 
         web.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
 
@@ -41,5 +58,14 @@ public class MainActivity extends Activity {
         } else {
             super.onBackPressed();
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (web != null) {
+            web.destroy();
+            web = null;
+        }
+        super.onDestroy();
     }
 }
