@@ -1,9 +1,7 @@
-
 name: Atualizar e publicar preços
 
 on:
   schedule:
-    # 6 horas da manhã no horário de Brasília
     - cron: '0 9 * * *'
 
   workflow_dispatch:
@@ -12,7 +10,6 @@ on:
     branches:
       - main
     paths:
-      - 'dados/precos.json'
       - 'scripts/coletar_precos.py'
       - '.github/workflows/publicar-precos.yml'
 
@@ -22,27 +19,32 @@ permissions:
   id-token: write
 
 concurrency:
-  group: atualizacao-precos
+  group: atualizar-precos
   cancel-in-progress: false
 
 jobs:
-  coletar:
+  atualizar:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Baixar projeto
+      - name: Baixar arquivos do projeto
         uses: actions/checkout@v4
 
       - name: Configurar Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.11'
 
-      - name: Buscar preços automaticamente
-        run: python scripts/coletar_precos.py
-        continue-on-error: true
+      - name: Instalar bibliotecas
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests beautifulsoup4
 
-      - name: Salvar preços atualizados no GitHub
+      - name: Coletar preços dos mercados
+        run: |
+          python scripts/coletar_precos.py
+
+      - name: Salvar preços atualizados
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -50,34 +52,25 @@ jobs:
           git add dados/precos.json
 
           if git diff --cached --quiet; then
-            echo "Nenhuma alteração no banco."
+            echo "Nenhuma alteração nos preços."
           else
             git commit -m "Atualização automática dos preços"
-            git push
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi
 
-      - name: Preparar preços para publicação
+      - name: Preparar publicação
         run: |
-          mkdir -p public
-          cp dados/precos.json public/precos.json
+          mkdir -p public/dados
+          cp dados/precos.json public/dados/precos.json
 
-      - name: Preparar GitHub Pages
+      - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Enviar preços para publicação
+      - name: Preparar arquivos para publicação
         uses: actions/upload-pages-artifact@v3
         with:
-          path: public
+          path: './public'
 
-  publicar:
-    needs: coletar
-    runs-on: ubuntu-latest
-
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-
-    steps:
-      - name: Publicar preços
-        id: deploy
+      - name: Publicar preços no GitHub Pages
         uses: actions/deploy-pages@v4
