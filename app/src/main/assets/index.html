@@ -30,12 +30,12 @@ button{cursor:pointer;font-weight:bold;background:#2563eb;color:white;border:0}
 .stat strong{display:block;font-size:21px}
 .progress{height:9px;background:#e5eaf2;border-radius:10px;margin-top:14px;overflow:hidden}
 #bar{height:100%;background:#16a34a}
-.item{display:grid;grid-template-columns:24px minmax(0,1fr) 90px 32px;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid #eee}
+.item{display:grid;grid-template-columns:24px minmax(0,1fr) 82px 32px 32px;gap:7px;align-items:center;padding:12px 0;border-bottom:1px solid #eee}
 .item input{min-width:0;width:100%}.item input[type=checkbox]{width:19px;height:19px}
 .item-info{min-width:0}.item-name{display:block;overflow-wrap:anywhere}
 .item-detail{display:block;color:#64748b;font-size:12px;margin-top:3px}
 .done{text-decoration:line-through;color:#94a3b8}
-.delete{background:none;color:#be123c;font-size:22px;padding:0}
+.delete,.edit{background:none;font-size:19px;padding:0}.delete{color:#be123c}.edit{color:#1d4ed8}
 .muted,small{color:#64748b;font-size:13px}
 .auth{position:fixed;inset:0;background:linear-gradient(145deg,#172554,#1d4ed8);display:flex;align-items:center;justify-content:center;padding:20px;z-index:99}
 .authbox,.dialog{background:white;border-radius:24px;padding:25px;width:100%;max-width:390px}
@@ -56,6 +56,7 @@ button{cursor:pointer;font-weight:bold;background:#2563eb;color:white;border:0}
 <form id="addForm" class="add">
 <input id="productName" maxlength="70" placeholder="Ex.: arroz, leite, café..." required>
 <div><label class="field-label" for="productQty">Quantidade</label><input id="productQty" type="number" min="1" max="999" step="1" value="1" required></div>
+<div><label class="field-label" for="unitPrice">Preço por unidade (R$)</label><input id="unitPrice" type="number" min="0" max="999999" step="0.01" inputmode="decimal" placeholder="Ex.: 16,00"></div>
 <div><label class="field-label" for="packageType">Tipo de embalagem</label><select id="packageType"><option value="">Unidade</option><option>saco</option><option>pacote</option><option>cartela</option><option>caixa</option><option>garrafa</option><option>lata</option><option>fardo</option><option value="outro">Outro...</option></select></div>
 <div><label class="field-label" for="packageSize">Tamanho (opcional)</label><input id="packageSize" type="number" min="0.01" max="99999" step="any" placeholder="Ex.: 5"></div>
 <div><label class="field-label" for="measureUnit">Medida</label><select id="measureUnit"><option>kg</option><option>g</option><option>L</option><option>ml</option><option>unidades</option><option>ovos</option><option value="outro">Outra...</option></select></div>
@@ -65,7 +66,7 @@ button{cursor:pointer;font-weight:bold;background:#2563eb;color:white;border:0}
 </div>
 <button>Adicionar à lista</button>
 </form>
-<small>Exemplo: 2 sacos de 5 kg ou 3 cartelas de ovos.</small>
+<small>Informe o preço de uma unidade. O aplicativo multiplica pela quantidade automaticamente. Ex.: 3 arrozes × R$ 16,00 = R$ 48,00.</small>
 </section>
 <section class="panel"><h2>Minha lista</h2><small id="remaining"></small><div id="items"></div><small>Marque quando comprar e informe o preço.</small></section>
 <section class="panel"><h2>Opções da lista</h2><div class="actions"><button class="soft" id="copyList">Copiar lista para outro mês</button><button class="danger" id="clearChecks">Desmarcar tudo</button></div></section>
@@ -79,7 +80,7 @@ const fmt=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 let db={};try{db=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
 let active=key(new Date());db[active]||={items:[]};
 function save(){localStorage.setItem(KEY,JSON.stringify(db))}
-function itemCopy(x){return {id:id(),name:x.name,done:false,price:'',qty:x.qty||1,size:x.size||'',unit:x.unit||'kg',packType:x.packType||''}}
+function itemCopy(x){return {id:id(),name:x.name,done:false,price:'',unitPrice:x.unitPrice||'',qty:x.qty||1,size:x.size||'',unit:x.unit||'kg',packType:x.packType||''}}
 function quantityLabel(item){
  const qty=Number(item.qty)||1, size=String(item.size||'').trim(), type=String(item.packType||'').trim(), unit=item.unit||'kg';
  const pack=type ? `${type}${qty>1 && !type.endsWith('s') ? 's' : ''}` : 'unidades';
@@ -96,6 +97,18 @@ function dialog(title,message,{input=false,value='',confirm='Confirmar',action}=
  const ok=document.createElement('button');ok.textContent=confirm;ok.onclick=()=>{if(action(input?field.value:true)!==false)bg.remove()};
  buttons.append(cancel,ok);box.append(buttons);bg.append(box);document.body.append(bg);
 }
+function editItem(item){
+ const bg=document.createElement('div');bg.className='overlay';
+ const box=document.createElement('div');box.className='dialog';box.style.maxHeight='90vh';box.style.overflowY='auto';
+ const h=document.createElement('h3');h.textContent='Editar produto';box.append(h);
+ const fields=[['Nome do produto','name',item.name,'text'],['Quantidade','qty',item.qty||1,'number'],['Preço por unidade (R$)','unitPrice',item.unitPrice!==undefined&&item.unitPrice!==''?item.unitPrice:(Number(String(item.price||'').replace(',','.'))/(Number(item.qty)||1)||''),'number'],['Embalagem','packType',item.packType||'','text'],['Tamanho da embalagem','size',item.size||'','number'],['Medida','unit',item.unit||'kg','text']];
+ const inputs={};
+ fields.forEach(([label,key,value,type])=>{const l=document.createElement('label');l.className='field-label';l.textContent=label;const input=document.createElement('input');input.type=type;input.value=value;input.style.width='100%';input.style.marginBottom='8px';if(key==='qty'){input.min='1';input.max='999';input.step='1'}if(key==='unitPrice'){input.min='0';input.step='0.01';input.inputMode='decimal';input.placeholder='Ex.: 16,00'}if(key==='size'){input.min='0.01';input.step='any'}inputs[key]=input;box.append(l,input)});
+ const note=document.createElement('small');note.textContent='O total será recalculado automaticamente: quantidade × preço por unidade.';box.append(note);
+ const buttons=document.createElement('div');buttons.className='buttons';const cancel=document.createElement('button');cancel.className='soft';cancel.textContent='Cancelar';cancel.onclick=()=>bg.remove();
+ const saveBtn=document.createElement('button');saveBtn.textContent='Salvar alterações';saveBtn.onclick=()=>{const name=inputs.name.value.trim(),qty=Math.floor(Number(inputs.qty.value)),raw=inputs.unitPrice.value.trim(),unitPrice=Number(raw.replace(',','.'));if(!name||!Number.isInteger(qty)||qty<1||qty>999||raw!==''&&(!Number.isFinite(unitPrice)||unitPrice<0)){alert('Confira o nome, a quantidade e o preço por unidade.');return}item.name=name;item.qty=qty;item.unitPrice=raw===''?'':unitPrice.toFixed(2);item.price=raw===''?'':(unitPrice*qty).toFixed(2);item.packType=inputs.packType.value.trim();item.size=inputs.size.value.trim();item.unit=inputs.unit.value.trim()||'kg';save();bg.remove();render()};
+ buttons.append(cancel,saveBtn);box.append(buttons);bg.append(box);document.body.append(bg);
+}
 function render(){
  const sel=$('month');sel.replaceChildren();Object.keys(db).sort().reverse().forEach(k=>{let o=new Option(label(k),k);sel.add(o)});sel.value=active;
  const list=db[active].items,bought=list.filter(x=>x.done);
@@ -111,8 +124,9 @@ function render(){
   const detail=document.createElement('small');detail.className='item-detail';detail.textContent=quantityLabel(item);
   info.append(name,detail);
   const price=document.createElement('input');price.inputMode='decimal';price.placeholder='R$ 0,00';price.value=item.price||'';price.onchange=()=>{item.price=price.value.replace(/[^0-9,.]/g,'');save();render()};
+  const edit=document.createElement('button');edit.className='edit';edit.textContent='✎';edit.title='Editar produto';edit.setAttribute('aria-label','Editar '+item.name);edit.onclick=()=>editItem(item);
   const del=document.createElement('button');del.className='delete';del.textContent='×';del.setAttribute('aria-label','Excluir '+item.name);del.onclick=()=>{const month=active;dialog('Excluir produto?','Deseja excluir "'+item.name+'"?',{confirm:'Excluir',action:()=>{db[month].items=db[month].items.filter(x=>x.id!==item.id);save();render()}})};
-  row.append(check,info,price,del);root.append(row)
+  row.append(check,info,price,edit,del);root.append(row)
  });
 }
 function toggleCustomFields(){
@@ -127,11 +141,15 @@ $('addForm').onsubmit=e=>{
  const size=$('packageSize').value.trim();
  const packType=$('packageType').value==='outro'?$('customType').value.trim():$('packageType').value;
  const unit=$('measureUnit').value==='outro'?$('customMeasure').value.trim():$('measureUnit').value;
+ const unitPriceRaw=$('unitPrice').value.trim().replace(',','.');
+ const unitPrice=unitPriceRaw===''?0:Number(unitPriceRaw);
  if(!name)return;
+ if(!Number.isFinite(unitPrice)||unitPrice<0){alert('Informe um preço por unidade válido.');return}
  if($('packageType').value==='outro'&&!packType){alert('Digite o tipo de embalagem.');return}
  if($('measureUnit').value==='outro'&&!unit){alert('Digite a unidade de medida.');return}
- db[active].items.push({id:id(),name,done:false,price:'',qty,size,unit,packType});
- $('productName').value='';$('productQty').value='1';$('packageSize').value='';$('packageType').value='';$('measureUnit').value='kg';$('customType').value='';$('customMeasure').value='';$('customFieldsWrap').classList.add('hidden');
+ const totalPrice=(unitPrice*qty).toFixed(2);
+ db[active].items.push({id:id(),name,done:false,price:unitPriceRaw===''?'':totalPrice,unitPrice:unitPriceRaw===''?'':unitPrice.toFixed(2),qty,size,unit,packType});
+ $('productName').value='';$('productQty').value='1';$('unitPrice').value='';$('packageSize').value='';$('packageType').value='';$('measureUnit').value='kg';$('customType').value='';$('customMeasure').value='';$('customFieldsWrap').classList.add('hidden');
  save();render();
 };
 $('month').onchange=e=>{active=e.target.value;render()};
