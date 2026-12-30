@@ -2,192 +2,381 @@
 import json
 import re
 import time
-import urllib.request
-import urllib.parse
 import unicodedata
+from pathlib import Path
 from datetime import datetime
 from zoneinfo import ZoneInfo
-from pathlib import Path
+from decimal import Decimal, InvalidOperation
+
+import requests
+from bs4 import BeautifulSoup
+
 
 ARQUIVO = Path("dados/precos.json")
 
-# Fontes compatíveis com a API pública WooCommerce.
-FONTES = [
-    {
+FONTES = {
+    "atacadao": {
+        "nome": "Atacadão Pelotas II - Fernando Osório",
+        "url": "https://www.atacadao.com.br/loja/pelotas-dois"
+    },
+    "nicolini": {
         "nome": "Nicolini Pelotas",
         "url": "https://pelotas.supernicolini.com.br",
         "api": "https://pelotas.supernicolini.com.br/wp-json/wc/store/v1/products"
     }
-]
-
-# Apelidos para produtos escritos de forma diferente no site.
-APELIDOS = {
-    "arroz recanto tipo 1 5 kg": [
-        "arroz recanto t1 5 kg"
-    ],
-    "arroz tordilho branco tipo 1 2 kg": [
-        "arroz tordilho bco t1 2 kg"
-    ],
-    "farinha de trigo gardenia 1 kg": [
-        "farinha trigo gardenia 1 kg"
-    ]
 }
+
+HEADERS = {
+    "User-Agent": "Mozilla/5.0",
+    "Accept-Language": "pt-BR,pt;q=0.9"
+}
+
+SESSAO = requests.Session()
+SESSAO.headers.update(HEADERS)
 
 
 def normalizar(texto):
     texto = unicodedata.normalize("NFKD", texto)
     texto = texto.encode("ascii", "ignore").decode()
     texto = texto.lower()
-    texto = re.sub(r"(\d+)\s*(kg|g|ml|l)\b", r"\1 \2", texto)
-    texto = re.sub(r"[^a-z0-9]+", " ", texto)
-    return texto.strip()
-
-
-def consultar_json(url):
-    requisicao = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "Mozilla/5.0 RanchoDoMes",
-            "Accept": "application/json"
-        }
+    texto = re.sub(
+        r"(\d+)\s*(kg|g|ml|l)\b",
+        r"\1 \2",
+        texto
     )
-
-    with urllib.request.urlopen(requisicao, timeout=30) as resposta:
-        return json.loads(resposta.read().decode("utf-8"))
+    return re.sub(r"[^a-z0-9]+", " ", texto).strip()
 
 
-def buscar_produto(fonte, nome):
-    consulta = urllib.parse.urlencode({
-        "search": nome,
-        "per_page": 20
-    })
+def requisicao(url, parametros=None):
+    resposta = SESSAO.get(
+        url,
+        params=parametros,
+        timeout=45
+    )
+    resposta.raise_for_status()
+    return resposta
 
-    url = fonte["api"] + "?" + consulta
 
-    produtos = consultar_json(url)
-
-    nomes_aceitos = {normalizar(nome)}
-
-    for apelido in APELIDOS.get(normalizar(nome), []):
-        nomes_aceitos.add(normalizar(apelido))
-
-    resultados = []
-
-    for produto in produtos:
-        nome_site = produto.get("name", "")
-
-        # Comparação exata após normalização.
-        # Evita confundir arroz 1 kg com arroz 5 kg.
-        if normalizar(nome_site) not in nomes_aceitos:
-            continue
-
-        if not produto.get("is_in_stock", True):
-            continue
-
-        precos = produto.get("prices", {})
-        preco_bruto = precos.get("price")
-
-        if preco_bruto is None:
-            continue
-
-        casas = int(precos.get("currency_minor_unit", 2))
-        preco = int(preco_bruto) / (10 ** casas)
-
-        if preco <= 0:
-            continue
-
-        resultados.append({
-            "preco": preco,
-            "url": produto.get("permalink", "")
-        })
-
-    if not resultados:
+def valor_monetario(texto):
+    try:
+        valor = Decimal(
+            texto.replace(".", "").replace(",", ".")
+        )
+        return float(valor)
+    except (InvalidOperation, ValueError):
         return None
 
-    return min(resultados, key=lambda x: x["preco"])
 
+def novo_produto(nome, preco, loja, origem, url, hoje):
+    return {
+        "name": nome.strip(),
+        "price": preco,
+        "store": loja,
+        "validFrom": hoje,
+        "validUntil": hoje,
+        "source": url,
+        "origin": origem,
+        "priceType": "unitario"
+    }
+
+
+# =====================================
+# NICOLINI - CATÁLOGO COMPLETO
+# =====================================
+
+def coletar_nicolini(hoje):
+    fonte = FONTES["nicolini"]
+    encontrados = {}
+
+    pagina = 1
+    total_paginas = None
+
+    while True:
+        resposta = requisicao(
+            fonte["api"],
+            {
+                "page": pagina,
+                "per_page": 100
+            }
+        )
+
+        produtos = resposta.json()
+
+        if not isinstance(produtos, list):
+            raise RuntimeError("API do Nicolini inválida.")
+
+        if not produtos:
+            break
+
+        if total_paginas is None:
+            cabecalho = resposta.headers.get("X-WP-TotalPages")
+            if cabecalho:
+                total_paginas = int(cabecalho)
+
+        for produto in produtos:
+            nome = produto.get("name", "").strip()
+            precos = produto.get("prices", {})
+
+            if not nome or not produto.get("is_in_stock", True):
+                continue
+
+            bruto = precos.get("price")
+
+            if bruto is None:
+                continue
+
+            casas = int(
+                precos.get("currency_minor_unit", 2)
+            )
+
+            preco = int(bruto) / (10 ** casas)
+
+            if preco <= 0:
+                continue
+
+            identificador = produto.get(
+                "id", normalizar(nome)
+            )
+
+            encontrados[str(identificador)] = novo_produto(
+                nome,
+                preco,
+                fonte["nome"],
+                "catalogo_nicolini",
+                produto.get("permalink", fonte["url"]),
+                hoje
+            )
+
+        print(
+            f"Nicolini - página {pagina}: "
+            f"{len(encontrados)} produtos"
+        )
+
+        if total_paginas and pagina >= total_paginas:
+            break
+
+        if not total_paginas and len(produtos) < 100:
+            break
+
+        pagina += 1
+
+        if pagina > 2000:
+            raise RuntimeError("Limite de páginas atingido.")
+
+        time.sleep(0.3)
+
+    if not encontrados:
+        raise RuntimeError(
+            "Nenhum produto confirmado no Nicolini."
+        )
+
+    return list(encontrados.values())
+
+
+# =====================================
+# ATACADÃO - CATÁLOGO COMPLETO
+# =====================================
+
+def extrair_produtos_atacadao(soup):
+    produtos = []
+    vistos = set()
+
+    for titulo in soup.find_all(["h2", "h3", "h4"]):
+        nome = titulo.get_text(" ", strip=True)
+
+        if not nome or len(nome) < 5:
+            continue
+
+        elemento = titulo.parent
+        bloco = None
+
+        for _ in range(7):
+            if elemento is None:
+                break
+
+            texto = elemento.get_text(" ", strip=True)
+
+            precos = re.findall(
+                r"R\$\s*([\d.]+,\d{2})",
+                texto
+            )
+
+            titulos = elemento.find_all(
+                ["h2", "h3", "h4"]
+            )
+
+            if precos and len(titulos) <= 1:
+                bloco = elemento
+                break
+
+            elemento = elemento.parent
+
+        if bloco is None:
+            continue
+
+        texto = bloco.get_text(" ", strip=True)
+
+        # Não misturar preço condicionado a atacado,
+        # aplicativo, cartão ou compra mínima.
+        if re.search(
+            r"atacado|a partir de|compre.*leve|"
+            r"cartão|aplicativo|clube|leve.*pague",
+            texto,
+            re.I
+        ):
+            continue
+
+        precos = re.findall(
+            r"R\$\s*([\d.]+,\d{2})",
+            texto
+        )
+
+        if len(precos) != 1:
+            continue
+
+        preco = valor_monetario(precos[0])
+
+        if not preco or preco <= 0:
+            continue
+
+        chave = normalizar(nome)
+
+        if chave in vistos:
+            continue
+
+        vistos.add(chave)
+
+        produtos.append((nome, preco))
+
+    return produtos
+
+
+def coletar_atacadao(hoje):
+    fonte = FONTES["atacadao"]
+    encontrados = {}
+    assinaturas = set()
+
+    resposta = requisicao(fonte["url"])
+    primeira = BeautifulSoup(
+        resposta.text, "html.parser"
+    )
+
+    texto = primeira.get_text(" ", strip=True)
+
+    total_match = re.search(
+        r"([\d.]+)\s+produtos encontrados",
+        texto,
+        re.I
+    )
+
+    if not total_match:
+        raise RuntimeError(
+            "Total do catálogo do Atacadão não encontrado."
+        )
+
+    total = int(
+        total_match.group(1).replace(".", "")
+    )
+
+    for pagina in range(1, 201):
+        if pagina == 1:
+            soup = primeira
+        else:
+            resposta = requisicao(
+                fonte["url"],
+                {"page": pagina}
+            )
+            soup = BeautifulSoup(
+                resposta.text, "html.parser"
+            )
+
+        produtos = extrair_produtos_atacadao(soup)
+
+        if not produtos:
+            if encontrados:
+                break
+
+            raise RuntimeError(
+                "Não foi possível ler os produtos "
+                "do Atacadão."
+            )
+
+        assinatura = tuple(
+            normalizar(nome)
+            for nome, preco in produtos
+        )
+
+        if assinatura in assinaturas:
+            break
+
+        assinaturas.add(assinatura)
+
+        for nome, preco in produtos:
+            encontrados[normalizar(nome)] = novo_produto(
+                nome,
+                preco,
+                fonte["nome"],
+                "catalogo_atacadao",
+                fonte["url"],
+                hoje
+            )
+
+        print(
+            f"Atacadão - página {pagina}: "
+            f"{len(encontrados)} produtos"
+        )
+
+        if len(encontrados) >= total:
+            break
+
+        time.sleep(0.5)
+
+    # Se o site mudou ou não entregou todas as páginas,
+    # não substituir o catálogo anterior.
+    if len(encontrados) < total:
+        raise RuntimeError(
+            f"Catálogo incompleto: {len(encontrados)} "
+            f"de {total}. Preços anteriores preservados."
+        )
+
+    return list(encontrados.values())
+
+
+# =====================================
+# COMPARAÇÃO DE PREÇOS
+# =====================================
 
 def oferta_valida(oferta, hoje):
-    inicio = oferta.get("validFrom", "")
-    fim = oferta.get("validUntil", "")
+    try:
+        preco = float(oferta.get("price", 0))
 
-    if inicio and hoje < inicio:
+        if preco <= 0:
+            return False
+
+        inicio = oferta.get("validFrom")
+        fim = oferta.get("validUntil")
+
+        if inicio and hoje < inicio:
+            return False
+
+        if fim and hoje > fim:
+            return False
+
+        return True
+
+    except (ValueError, TypeError):
         return False
 
-    if fim and hoje > fim:
-        return False
 
-    return float(oferta.get("price", 0)) > 0
-
-
-def atualizar():
-    banco = json.loads(ARQUIVO.read_text(encoding="utf-8"))
-
-    hoje = datetime.now(
-        ZoneInfo("America/Sao_Paulo")
-    ).date().isoformat()
-
-    ofertas = banco.get("offers", [])
-
-    # Buscar todos os produtos diferentes do banco atual.
-    nomes = sorted({
-        oferta["name"]
-        for oferta in ofertas
-        if oferta.get("name")
-    })
-
-    atualizados = 0
-    erros = []
-
-    for fonte in FONTES:
-        print(f"Consultando {fonte['nome']}...")
-
-        for nome in nomes:
-            try:
-                resultado = buscar_produto(fonte, nome)
-
-                if not resultado:
-                    print(f"Não encontrado: {nome}")
-                    continue
-
-                # Remove somente o preço online anterior
-                # do mesmo produto e da mesma loja.
-                ofertas = [
-                    oferta for oferta in ofertas
-                    if not (
-                        oferta.get("name") == nome
-                        and oferta.get("store") == fonte["nome"]
-                        and oferta.get("origin") == "coleta_online"
-                    )
-                ]
-
-                ofertas.append({
-                    "name": nome,
-                    "price": resultado["preco"],
-                    "store": fonte["nome"],
-                    "validFrom": hoje,
-                    "validUntil": hoje,
-                    "source": resultado["url"],
-                    "origin": "coleta_online"
-                })
-
-                atualizados += 1
-
-                print(
-                    f"{nome}: R$ {resultado['preco']:.2f}"
-                )
-
-                time.sleep(0.5)
-
-            except Exception as erro:
-                erros.append(f"{nome}: {erro}")
-                print(f"Erro ao consultar {nome}: {erro}")
-
-    # Calcula o menor preço válido de cada produto.
+def comparar_precos(ofertas, hoje):
     melhores = {}
 
     for oferta in ofertas:
         if not oferta_valida(oferta, hoje):
+            continue
+
+        # Não comparar atacado com preço normal.
+        if oferta.get("priceType") == "atacado":
             continue
 
         nome = oferta.get("name")
@@ -204,24 +393,85 @@ def atualizar():
         ):
             melhores[chave] = oferta
 
-    # Coloca primeiro o menor preço válido de cada produto.
-    # Depois mantém todas as outras ofertas.
-    prioridade = sorted(
+    return sorted(
         melhores.values(),
-        key=lambda item: normalizar(item["name"])
+        key=lambda oferta: normalizar(oferta["name"])
     )
 
-    ids_prioridade = {id(item) for item in prioridade}
 
-    restantes = [
-        item for item in ofertas
-        if id(item) not in ids_prioridade
+# =====================================
+# ATUALIZAÇÃO PRINCIPAL
+# =====================================
+
+def atualizar():
+    banco = json.loads(
+        ARQUIVO.read_text(encoding="utf-8")
+    )
+
+    if not isinstance(banco.get("offers"), list):
+        raise RuntimeError("Banco de preços inválido.")
+
+    hoje = datetime.now(
+        ZoneInfo("America/Sao_Paulo")
+    ).date().isoformat()
+
+    ofertas = banco["offers"]
+
+    coletores = [
+        ("Atacadão", "catalogo_atacadao", coletar_atacadao),
+        ("Nicolini", "catalogo_nicolini", coletar_nicolini)
     ]
 
-    banco["offers"] = prioridade + restantes
+    relatorio = {}
+    sucessos = 0
 
-    # Campo adicional para consultas futuras no aplicativo.
-    banco["bestOffers"] = prioridade
+    for nome, origem, coletor in coletores:
+        try:
+            print(f"Iniciando coleta: {nome}")
+
+            novas = coletor(hoje)
+
+            if not novas:
+                raise RuntimeError("Coleta vazia.")
+
+            # Remove somente os preços online antigos
+            # da fonte que foi atualizada com sucesso.
+            ofertas = [
+                oferta for oferta in ofertas
+                if oferta.get("origin") != origem
+            ]
+
+            ofertas.extend(novas)
+
+            sucessos += 1
+
+            relatorio[nome] = {
+                "status": "sucesso",
+                "produtos": len(novas)
+            }
+
+            print(
+                f"{nome}: {len(novas)} produtos atualizados."
+            )
+
+        except Exception as erro:
+            relatorio[nome] = {
+                "status": "erro",
+                "mensagem": str(erro)
+            }
+
+            print(f"ERRO {nome}: {erro}")
+
+    if sucessos == 0:
+        raise RuntimeError(
+            "Nenhuma fonte atualizada. "
+            "Banco anterior preservado."
+        )
+
+    melhores = comparar_precos(ofertas, hoje)
+
+    banco["offers"] = ofertas
+    banco["bestOffers"] = melhores
     banco["lastUpdate"] = hoje
 
     ARQUIVO.write_text(
@@ -233,20 +483,14 @@ def atualizar():
         encoding="utf-8"
     )
 
-    print("-----------------------------")
-    print(f"Produtos atualizados: {atualizados}")
-    print(f"Menores preços: {len(prioridade)}")
-    print(f"Erros: {len(erros)}")
-    print("-----------------------------")
+    print("\n========== RESULTADO ==========")
 
-    for erro in erros:
-        print(erro)
+    for nome, resultado in relatorio.items():
+        print(f"{nome}: {resultado}")
 
-    if atualizados == 0:
-        raise SystemExit(
-            "Nenhum preço novo confirmado. "
-            "Banco anterior preservado."
-        )
+    print(f"Total de ofertas: {len(ofertas)}")
+    print(f"Menores preços válidos: {len(melhores)}")
+    print("================================")
 
 
 if __name__ == "__main__":
